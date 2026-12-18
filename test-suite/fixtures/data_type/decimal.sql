@@ -38,3 +38,23 @@ SELECT v FROM DECIMAL_ITEM WHERE v > 1.5 AND v <= 25.12
 -- | ---------- |
 -- | 2          |
 -- | 25.12      |
+
+SELECT v FROM DECIMAL_ITEM WHERE v = 1.50
+-- @expect:
+-- | v: Decimal |
+-- | ---------- |
+-- | 1.5        |
+
+SELECT v FROM DECIMAL_ITEM WHERE v = 2
+-- @expect:
+-- | v: Decimal |
+-- | ---------- |
+-- | 2          |
+
+SELECT v FROM DECIMAL_ITEM WHERE v <> 1.5
+-- @expect:
+-- | v: Decimal |
+-- | ---------- |
+-- | 1          |
+-- | 2          |
+-- | 25.12      |
