@@ -308,6 +308,7 @@ macro_rules! generate_store_tests {
         sql_case!(function::substr);
         sql_case!(data_type::uuid);
         sql_case!(data_type::decimal);
+        sql_case!(data_type::decimal_key);
         sql_case!(function::generate_uuid);
         sql_case!(function::greatest);
         sql_case!(type_match);
@@ -414,6 +415,7 @@ macro_rules! generate_index_tests {
         }
 
         sql_case!(index::basic);
+        sql_case!(index::decimal);
         sql_case!(index::and);
         sql_case!(index::nested);
         sql_case!(index::null);
