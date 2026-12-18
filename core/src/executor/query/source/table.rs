@@ -1,3 +1,5 @@
+mod index_bound;
+
 use {
     super::{
         super::{QueryError, SourceColumns},
@@ -14,6 +16,7 @@ use {
         result::Result,
         store::{GStore, RowIter, ScanColumn, ScanColumns},
     },
+    index_bound::IndexBound,
     std::rc::Rc,
 };
 
@@ -105,16 +108,26 @@ pub(super) fn execute<'a, T: GStore>(
             asc,
             predicate,
         } => prepare_source(source, move |_| {
-            let predicate = match predicate {
+            let bound = match predicate {
                 Some(predicate) => {
+                    let schema = stmt_context.schema_map.get(&table.name).ok_or_else(|| {
+                        QueryError::UnreachableTableSchemaMissingAfterPreparation(
+                            table.name.clone(),
+                        )
+                    })?;
                     let evaluated = evaluate(storage, stmt_context, None, None, &predicate.expr)?;
 
-                    Some((&predicate.operator, evaluated.try_into()?))
+                    IndexBound::new(schema, name, &predicate.operator, evaluated)?
                 }
-                None => None,
+                None => IndexBound::Unbounded,
             };
+            let rows = storage.scan_indexed_data(&table.name, name, *asc, bound.seek())?;
+            let rows = rows.filter(move |row| {
+                row.as_ref()
+                    .map_or(true, |(_, values)| bound.admits(values))
+            });
 
-            storage.scan_indexed_data(&table.name, name, *asc, predicate)
+            Ok(Box::new(rows))
         }),
     };
 

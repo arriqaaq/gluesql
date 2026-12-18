@@ -419,6 +419,7 @@ macro_rules! generate_index_tests {
         sql_case!(index::null);
         sql_case!(index::expr);
         sql_case!(index::value);
+        sql_case!(index::typed_bound);
         sql_case!(index::order_by);
         sql_case!(index::order_by::multi);
         sql_case!(index::showindexes);
