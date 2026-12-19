@@ -468,7 +468,7 @@ dependencies = [
 [[package]]
 name = "gluesql-core"
 version = "0.21.0"
-source = "git+https://github.com/arriqaaq/gluesql?rev=c5ee5076d0ae6f1b0b5cde302be23c524ee21835#c5ee5076d0ae6f1b0b5cde302be23c524ee21835"
+source = "git+https://github.com/arriqaaq/gluesql?rev=4723a102791607bbf6ff53e240b8c2768f10bd7a#4723a102791607bbf6ff53e240b8c2768f10bd7a"
 dependencies = [
  "bigdecimal",
  "cfg-if",
@@ -493,7 +493,7 @@ dependencies = [
 [[package]]
 name = "gluesql-redb-storage"
 version = "0.21.0"
-source = "git+https://github.com/arriqaaq/gluesql?rev=c5ee5076d0ae6f1b0b5cde302be23c524ee21835#c5ee5076d0ae6f1b0b5cde302be23c524ee21835"
+source = "git+https://github.com/arriqaaq/gluesql?rev=4723a102791607bbf6ff53e240b8c2768f10bd7a#4723a102791607bbf6ff53e240b8c2768f10bd7a"
 dependencies = [
  "bincode",
  "gluesql-core",
@@ -506,7 +506,7 @@ dependencies = [
 [[package]]
 name = "gluesql-sqlite-storage"
 version = "0.21.0"
-source = "git+https://github.com/arriqaaq/gluesql?rev=c5ee5076d0ae6f1b0b5cde302be23c524ee21835#c5ee5076d0ae6f1b0b5cde302be23c524ee21835"
+source = "git+https://github.com/arriqaaq/gluesql?rev=4723a102791607bbf6ff53e240b8c2768f10bd7a#4723a102791607bbf6ff53e240b8c2768f10bd7a"
 dependencies = [
  "gluesql-core",
  "ouroboros",
@@ -531,10 +531,11 @@ dependencies = [
 [[package]]
 name = "gluesql-varaq-storage"
 version = "0.21.0"
-source = "git+https://github.com/arriqaaq/gluesql?rev=c5ee5076d0ae6f1b0b5cde302be23c524ee21835#c5ee5076d0ae6f1b0b5cde302be23c524ee21835"
+source = "git+https://github.com/arriqaaq/gluesql?rev=4723a102791607bbf6ff53e240b8c2768f10bd7a#4723a102791607bbf6ff53e240b8c2768f10bd7a"
 dependencies = [
  "bincode",
  "gluesql-core",
+ "rust_decimal",
  "thiserror 2.0.3",
  "uuid",
  "varaq",
@@ -543,7 +544,7 @@ dependencies = [
 [[package]]
 name = "gluesql_memory_storage"
 version = "0.21.0"
-source = "git+https://github.com/arriqaaq/gluesql?rev=c5ee5076d0ae6f1b0b5cde302be23c524ee21835#c5ee5076d0ae6f1b0b5cde302be23c524ee21835"
+source = "git+https://github.com/arriqaaq/gluesql?rev=4723a102791607bbf6ff53e240b8c2768f10bd7a#4723a102791607bbf6ff53e240b8c2768f10bd7a"
 dependencies = [
  "gluesql-core",
  "serde",
@@ -1391,9 +1392,9 @@ dependencies = [
 
 [[package]]
 name = "varaq"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e54ce1346d92b1994155233c621d73422371d9660ffe56614da497c323bef800"
+checksum = "f3110c48230f83efe3d20d4cf4731c4380c0f37dae1c3a4d04080fe8237fcedc"
 dependencies = [
  "crc32c",
  "libc",

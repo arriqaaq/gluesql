@@ -7,13 +7,13 @@ publish = false
 # Not part of Varaq's workspace.
 [workspace]
 
-# GlueSQL at the commit that adds gluesql-varaq-storage (arriqaaq/gluesql, branch varaq-storage).
+# GlueSQL at the commit that moves gluesql-varaq-storage to Varaq 0.4.0 (arriqaaq/gluesql, branch varaq-storage).
 [dependencies]
-gluesql-core = { git = "https://github.com/arriqaaq/gluesql", rev = "c5ee5076d0ae6f1b0b5cde302be23c524ee21835" }
-gluesql_memory_storage = { git = "https://github.com/arriqaaq/gluesql", rev = "c5ee5076d0ae6f1b0b5cde302be23c524ee21835" }
-gluesql-redb-storage = { git = "https://github.com/arriqaaq/gluesql", rev = "c5ee5076d0ae6f1b0b5cde302be23c524ee21835" }
-gluesql-sqlite-storage = { git = "https://github.com/arriqaaq/gluesql", rev = "c5ee5076d0ae6f1b0b5cde302be23c524ee21835" }
-gluesql-varaq-storage = { git = "https://github.com/arriqaaq/gluesql", rev = "c5ee5076d0ae6f1b0b5cde302be23c524ee21835" }
+gluesql-core = { git = "https://github.com/arriqaaq/gluesql", rev = "4723a102791607bbf6ff53e240b8c2768f10bd7a" }
+gluesql_memory_storage = { git = "https://github.com/arriqaaq/gluesql", rev = "4723a102791607bbf6ff53e240b8c2768f10bd7a" }
+gluesql-redb-storage = { git = "https://github.com/arriqaaq/gluesql", rev = "4723a102791607bbf6ff53e240b8c2768f10bd7a" }
+gluesql-sqlite-storage = { git = "https://github.com/arriqaaq/gluesql", rev = "4723a102791607bbf6ff53e240b8c2768f10bd7a" }
+gluesql-varaq-storage = { git = "https://github.com/arriqaaq/gluesql", rev = "4723a102791607bbf6ff53e240b8c2768f10bd7a" }
 
 [dev-dependencies]
 criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
