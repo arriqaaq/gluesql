@@ -1,0 +1,28 @@
+[package]
+name = "varaq-gluesql"
+description = "SQL over Varaq: a GlueSQL storage that keeps tables, indexes and transactions in one Varaq store"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+publish = false
+
+# Its own workspace: it builds on the vendored GlueSQL 0.21.0 core, not on this repository's core.
+[workspace]
+exclude = ["vendor"]
+
+[dependencies]
+varaq = "0.3.0"
+gluesql-core = "0.21.0"
+bincode = "1.3.3"
+thiserror = "2"
+# The type of GlueSQL's DECIMAL, which src/keys.rs encodes itself.
+rust_decimal = "1"
+uuid = { version = "1.11", features = ["v7"] }
+
+[dev-dependencies]
+test-suite = { package = "gluesql-test-suite", version = "0.21.0" }
+
+# GlueSQL's core, kept here so it can carry changes GlueSQL has not released: see vendor/README.md.
+[patch.crates-io]
+gluesql-core = { path = "vendor/gluesql-core" }

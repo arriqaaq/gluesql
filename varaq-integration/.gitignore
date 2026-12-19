@@ -1,0 +1,5 @@
+/gluesql/target
+/gluesql/tmp
+/gluesql/Cargo.lock
+/gluesql-bench/target
+/gluesql-bench/Cargo.lock
